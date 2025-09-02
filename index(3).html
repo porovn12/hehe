@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xả Stress Cute</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(270deg, #ffe6f2, #ffccf9, #d5e8ff, #fce1ff);
+      background-size: 600% 600%;
+      animation: gradientMove 15s ease infinite;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #fff;
+      text-shadow: 0 0 5px #ff99cc;
+    }
+
+    #counter {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 0 0 5px #ff99cc;
+    }
+
+    .mood-img {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+      cursor: pointer;
+      transition: transform 0.3s;
+      z-index: 2;
+    }
+
+    .mood-img:active {
+      transform: scale(0.9);
+    }
+
+    /* Tim bay */
+    .heart {
+      position: absolute;
+      animation: floatUp 3s ease-out forwards;
+      pointer-events: none;
+      opacity: 0.9;
+      z-index: 3;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: translateY(-50vh) scale(1.3) rotate(20deg); opacity: 0.8; }
+      100% { transform: translateY(-100vh) scale(1.6) rotate(-20deg); opacity: 0; }
+    }
+
+    /* Sao lấp lánh */
+    .star {
+      position: absolute;
+      color: #fff;
+      font-size: 10px;
+      opacity: 0.8;
+      animation: twinkle 2s infinite ease-in-out alternate;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.3; transform: scale(1); }
+      to { opacity: 1; transform: scale(1.5); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Xả Stress </h1>
+  <div id="counter">Bạn đã xả stress: <span id="count">0</span> lần</div>
+  
+  <img id="moodImg" class="mood-img" src="images/calm.png" alt="calm">
+
+  <script>
+    const moods = [
+      { src: "images/happy.png", alt: "happy" },
+      { src: "images/sad.png", alt: "sad" },
+      { src: "images/angry.png", alt: "angry" },
+      { src: "images/calm.png", alt: "calm" },
+      { src: "images/tired.png", alt: "tired" }
+    ];
+
+    // Emoji trái tim cute nhiều màu
+    const heartEmojis = ["❤️", "💖", "💜", "💙", "💛", "💚", "🩷", "✨", "🌸"];
+
+    let currentIndex = 0;
+    let count = 0;
+
+    const img = document.getElementById("moodImg");
+    const counterText = document.getElementById("count");
+
+    function changeMood(e) {
+      // Đổi ảnh
+      currentIndex = (currentIndex + 1) % moods.length;
+      img.src = moods[currentIndex].src;
+      img.alt = moods[currentIndex].alt;
+
+      // Đếm số lần
+      count++;
+      counterText.textContent = count;
+
+      // Bắn nhiều tim
+      for (let i = 0; i < 4; i++) {
+        spawnHeart(e.clientX, e.clientY);
+      }
+    }
+
+    function spawnHeart(x, y) {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+
+      // Emoji ngẫu nhiên
+      heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+      // Vị trí
+      heart.style.left = x + (Math.random() * 40 - 20) + "px"; 
+      heart.style.top = y + "px";
+
+      // Kích thước ngẫu nhiên
+      const size = Math.random() * 20 + 20; 
+      heart.style.fontSize = size + "px";
+
+      // Thời gian bay khác nhau
+      heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }
+
+    // Sao lấp lánh nền
+    function spawnStars() {
+      for (let i = 0; i < 30; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.innerHTML = "✦";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = Math.random() * 100 + "vh";
+        star.style.fontSize = Math.random() * 10 + 10 + "px";
+        star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(star);
+      }
+    }
+
+    spawnStars();
+    document.body.addEventListener("click", changeMood);
+  </script>
+</body>
+</html>
